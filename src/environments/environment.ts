@@ -3,8 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  apiUrl: "http://localhost:4999/api",
-  fileUrl: "http://localhost:4999/",
+  apiUrl: "http://localhost:3000/api",
+  fileUrl: "http://localhost:3000/",
   // apiUrl: "https://myapps.aio.co.id/project-management-api/api",
   // fileUrl: "https://myapps.aio.co.id/project-management-api/",
   production: false,

@@ -510,14 +510,18 @@
               }@else{
               <div class="avatar-xs flex-shrink-0 me-3">
                 <div class="avatar-title bg-danger-subtle text-danger rounded-circle">
-                  {{ service.getFirstAndLastInitials(userData?.employment?.employee_name) }}
+                  <!-- {{ service.getFirstAndLastInitials(userData?.employment?.employee_name) }} -->
+                    Chandra
                 </div>
               </div>
               }
 
               <span class="text-start ms-xl-2">
+                <!-- <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">{{
+                  userData?.name.split(' ')[0] 
+                }}</span> -->
                 <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">{{
-                  userData?.name.split(' ')[0]
+                  'User'
                 }}</span>
                 <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">{{
                   userData.role ? userData.role : 'User'
@@ -527,7 +531,8 @@
           </button>
           <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
             <!-- item-->
-            <h6 class="dropdown-header">Welcome {{ userData?.name.split(' ')[0] }}!</h6>
+            <!-- <h6 class="dropdown-header">Welcome {{ userData?.name.split(' ')[0] }}!</h6> -->
+            <h6 class="dropdown-header">Welcome Chandra</h6>
             <a
               style="
                 display: block;
@@ -570,7 +575,7 @@
                 top: 15%;
               "
             >
-              @if (!userData.profile.length) {
+              <!-- @if (!userData.profile.length) {
               <ul class="nav nav-sm flex-column">
                 <li class="nav-item">
                   <a href="javascript:void(0);" class="nav-link active" data-key="t-simple-page">
@@ -594,7 +599,7 @@
                     {{ item.mst_profile.profile_name }}
                   </a>
                 </li>
-              </ul>
+              </ul> -->
             </div>
 
             <a class="dropdown-item" routerLink="/tasks/kanban"

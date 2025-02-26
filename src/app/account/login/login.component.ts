@@ -98,12 +98,12 @@ export class LoginComponent implements OnInit {
         .subscribe((result: any) => {
           if (result.status) {
             this.dataLogin = result.data;
-            const activeProfile = this.get_defaultProfile(
-              { ...result.data.authorization[0] },
-              result.data.profile
-            );
-            this.dataLogin.role = activeProfile;
-            this.dataLogin.active_profile = activeProfile;
+            // const activeProfile = this.get_defaultProfile(
+            //   { ...result.data.authorization},
+            //   result.data.profile
+            // );
+            this.dataLogin.role = this.dataLogin.username;
+            this.dataLogin.active_profile = this.dataLogin.username;
             this.cookieService.set('lang', 'en');
             sessionStorage.setItem('toast', 'true');
 
