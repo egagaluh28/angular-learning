@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 // search module
 import { NgPipesModule } from 'ngx-pipes';
-
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
@@ -92,6 +92,7 @@ if (environment.defaultauth === 'firebase') {
       ApikeyEffects]),
     PagesModule,
     NgPipesModule,
+    NgbModule
   ],
   providers: [
     AppService,

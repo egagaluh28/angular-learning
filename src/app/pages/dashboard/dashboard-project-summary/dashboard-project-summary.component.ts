@@ -1,8 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, SimpleChange } from '@angular/core';
 import { restApiService } from 'src/app/core/services/rest-api.service';
 import { TokenStorageService } from 'src/app/core/services/token-storage.service';
 import { AppService } from 'src/app/shared/service/app.service';
 import { IMstProjectFlow } from 'src/types';
+
 
 @Component({
   selector: 'app-dashboard-project-summary',
@@ -10,11 +11,15 @@ import { IMstProjectFlow } from 'src/types';
   styleUrl: './dashboard-project-summary.component.scss',
 })
 export class DashboardProjectSummaryComponent {
+  dashboard:  string = 'Dashboard';
+  breadCrumbItems!: Array<{}>;
   constructor(
     public service: AppService,
     private TokenStorageService: TokenStorageService,
     private restApiService: restApiService
-  ) {}
+  ) {
+
+  }
 
   modifiedDataMasterProjectFlow: IMstProjectFlow[][] = [];
 
@@ -31,6 +36,15 @@ export class DashboardProjectSummaryComponent {
   };
 
   ngOnInit() {
+    this.get_countProject();
+    this.get_masterProjectFlow();
+        this.breadCrumbItems = [
+      { label: 'Dashboard' },
+      { label: 'Project Summary', active: true },
+    ];
+  }
+
+  ngOnChanges(changes: SimpleChange ) {
     this.get_countProject();
     this.get_masterProjectFlow();
   }

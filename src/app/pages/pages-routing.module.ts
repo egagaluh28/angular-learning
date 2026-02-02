@@ -3,8 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 
 // Component pages
 import { DashboardComponent } from "./dashboard/dashboard.component";
+import { DashboardProjectSummaryComponent } from './dashboard/dashboard-project-summary/dashboard-project-summary.component';
+import { MasterRoleComponent } from './master/master-role/master-role.component';
 
-import { AuthGuard } from '../core/guards/auth.guard';
 
 
 
@@ -13,6 +14,14 @@ const routes: Routes = [
   {
     path: "",
     component: DashboardComponent
+  },
+  {
+    path: 'project-summary',
+    component: DashboardProjectSummaryComponent
+  },
+  {
+    path: 'master',
+    loadChildren: () => import('./master/master.module').then(m => m.MasterModule)
   },
   {
     path: '', loadChildren: () => import('./template/dashboards/dashboards.module').then(m => m.DashboardsModule)

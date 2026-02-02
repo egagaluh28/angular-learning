@@ -44,6 +44,9 @@ import { NgStepperModule } from 'angular-ng-stepper';
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { DashboardProjectProgressComponent } from './dashboard/dashboard-project-progress/dashboard-project-progress.component';
 import { DashboardProjectSummaryComponent } from './dashboard/dashboard-project-summary/dashboard-project-summary.component';
+import { MasterRoleComponent } from './master/master-role/master-role.component';
+import { MasterDepartmentComponent } from './master/master-department/master-department.component';
+import { DashboardAnakComponent } from './dashboard/dashboard-anak/dashboard-anak.component';
 
 
 
@@ -52,7 +55,10 @@ import { DashboardProjectSummaryComponent } from './dashboard/dashboard-project-
     DashboardComponent,
     ToastsContainer,
     DashboardProjectProgressComponent,
-    DashboardProjectSummaryComponent
+    DashboardProjectSummaryComponent,
+    MasterRoleComponent,
+    MasterDepartmentComponent,
+    DashboardAnakComponent
   ],
   imports: [
     PagesRoutingModule,

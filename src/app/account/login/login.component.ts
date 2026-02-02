@@ -58,7 +58,7 @@ export class LoginComponent implements OnInit {
 
   private redirect() {
     const fullUrl = window.location.href;
-    const appurl = fullUrl.split('/auth/login')[0];
+    const appurl = fullUrl.split('/login')[0];
     const redirectUrl = appurl + this.returnUrl;
 
     setTimeout(() => {

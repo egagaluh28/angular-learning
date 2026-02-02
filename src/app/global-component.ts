@@ -14,7 +14,7 @@ export const GlobalComponent = {
 
     // Auth Api
     // AUTH_API:"https://api-node.themesbrand.website/auth/",
-    AUTH_API:environment.apiUrl + "/auth/",
+    AUTH_API:environment.apiUrl,
 
     
     // Products Api

@@ -82,7 +82,7 @@ export class AuthenticationService {
 
     return this.http
       .post(
-        AUTH_API + 'login',
+        AUTH_API +'/login',
         {
           username,
           password,
