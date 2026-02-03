@@ -4,9 +4,9 @@
 
 export const environment = {
   // apiUrl: "http://localhost:4980/api",
-  apiUrl: "http://localhost:5025/api",
+  apiUrl: "http://localhost:4358/api",
 
-  fileUrl: "http://localhost:4980/",
+  fileUrl: "http://localhost:4358/",
   // apiUrl: "https://myapps.aio.co.id/project-management-api/api",
   // fileUrl: "https://myapps.aio.co.id/project-management-api/",
   production: false,

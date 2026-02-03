@@ -5,8 +5,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { DashboardProjectSummaryComponent } from './dashboard/dashboard-project-summary/dashboard-project-summary.component';
 import { MasterRoleComponent } from './master/master-role/master-role.component';
-
-
+import { FormModule } from './template/form/form.module';
 
 
 const routes: Routes = [
@@ -15,6 +14,15 @@ const routes: Routes = [
     path: "",
     component: DashboardComponent
   },
+  {
+    path: "todos",
+    loadChildren: () => import('./todos/todos.module').then(m => m.TodosModule)
+  },
+  {
+    path: "form",
+    loadChildren: () => import('./form/form.module').then(m => m.FormModule)
+  }
+  ,
   {
     path: 'project-summary',
     component: DashboardProjectSummaryComponent

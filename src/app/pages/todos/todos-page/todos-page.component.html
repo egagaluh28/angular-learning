@@ -1,0 +1,166 @@
+<app-todos></app-todos>
+<div class="todos-page-container">
+    <div class="card main-card">
+        <div class="card-header-actions">
+            <h3 class="page-title">Tasks Management</h3>
+            <button class="btn btn-add" (click)="addModalOpen()">
+                <i class="ri-add-line"></i> Add Task
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">No</th>
+                        <th style="width: 25%;">Title</th>
+                        <th style="width: 35%;">Description</th>
+                        <th style="width: 15%;">Status</th>
+                        <th style="width: 20%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let todo of dataTodos; let i = index">
+                        <td data-label="No">{{ i + 1 }}</td>
+                        <td data-label="Title" class="fw-bold text-primary">{{ todo.title }}</td>
+                        <td data-label="Description" class="text-description">{{ todo.description }}</td>
+                        <td data-label="Status">
+                            <span class="status-badge" [ngClass]="{
+                                'pending': todo.status === 'pending',
+                                'in-progress': todo.status === 'in-progress',
+                                'done': todo.status === 'done'
+                            }">
+                                {{ todo.status === 'in-progress' ? 'In Progress' : (todo.status | titlecase) }}
+                            </span>
+                        </td>
+                        <td data-label="Action">
+                            <button class="btn-icon btn-edit" (click)="editModalOpen(todo)" title="Edit">
+                                <i class="ri-edit-box-line"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" (click)="onDelete(todo.id)" title="Delete">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="dataTodos?.length === 0">
+                        <td colspan="5" class="text-center py-4">
+                            <div class="empty-state">
+                                <i class="ri-clipboard-line"></i>
+                                <p>No tasks available. Add a new one!</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<ng-template #addModal let-modal>
+    <div class="modal-content-custom">
+        <div class="modal-header-custom">
+            <h5 class="modal-title">Add New Task</h5>
+            <button type="button" class="btn-close-custom" (click)="modal.dismiss()">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="modal-body-custom">
+            <form [formGroup]="todosAdd">
+                <div class="form-group mb-3">
+                    <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                    <input type="text" id="title" class="form-control custom-input" formControlName="title"
+                        placeholder="Enter task title" />
+                    <div *ngIf="todosAdd.get('title')?.invalid && (todosAdd.get('title')?.touched || todosAdd.get('title')?.dirty)"
+                        class="error-message">
+                        Title is required.
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                    <textarea id="description" class="form-control custom-input" formControlName="description" rows="3"
+                        placeholder="Enter task description"></textarea>
+                    <div *ngIf="todosAdd.get('description')?.invalid && (todosAdd.get('description')?.touched || todosAdd.get('description')?.dirty)"
+                        class="error-message">
+                        Description is required.
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                    <select id="status" class="form-control custom-select" formControlName="status">
+                        <option value="" disabled>Select Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                    <div *ngIf="todosAdd.get('status')?.invalid && (todosAdd.get('status')?.touched || todosAdd.get('status')?.dirty)"
+                        class="error-message">
+                        Status is required.
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer-custom">
+            <button class="btn btn-secondary-custom" (click)="modal.dismiss()">Cancel</button>
+            <button class="btn btn-primary-custom" [disabled]="this.todosAdd.invalid" (click)="onSubmit()">
+                Save Task
+            </button>
+        </div>
+    </div>
+</ng-template>
+
+<!-- Edit Modal -->
+<ng-template #editModal let-modal>
+    <div class="modal-content-custom">
+        <div class="modal-header-custom">
+            <h5 class="modal-title">Edit Task</h5>
+            <button type="button" class="btn-close-custom" (click)="modal.dismiss()">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+
+        <div class="modal-body-custom">
+            <form [formGroup]="todosEdit">
+                <div class="form-group mb-3">
+                    <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                    <input type="text" id="title" class="form-control custom-input" formControlName="title"
+                        placeholder="Enter task title" />
+                    <div *ngIf="todosEdit.get('title')?.invalid && (todosEdit.get('title')?.touched || todosEdit.get('title')?.dirty)"
+                        class="error-message">
+                        Title is required.
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                    <textarea id="description" class="form-control custom-input" formControlName="description" rows="3"
+                        placeholder="Enter task description"></textarea>
+                    <div *ngIf="todosEdit.get('description')?.invalid && (todosEdit.get('description')?.touched || todosEdit.get('description')?.dirty)"
+                        class="error-message">
+                        Description is required.
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                    <select id="status" class="form-control custom-select" formControlName="status">
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                    <div *ngIf="todosEdit.get('status')?.invalid && (todosEdit.get('status')?.touched || todosEdit.get('status')?.dirty)"
+                        class="error-message">
+                        Status is required.
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer-custom">
+            <button class="btn btn-secondary-custom" (click)="modal.dismiss()">Cancel</button>
+            <button class="btn btn-primary-custom" [disabled]="this.todosEdit.invalid" (click)="onEdit()">
+                Update Task
+            </button>
+        </div>
+    </div>
+</ng-template>
